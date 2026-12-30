@@ -16,7 +16,7 @@ It generates **no** project scaffolding and **no** domain code — no `package.j
 root.
 
 ```bash
-archetect render git@github.com:p6m-archetypes/typescript-service-empty-archetype.git#dev /path/to/existing-project
+archetect render git@github.com:p6m-archetypes/typescript-service-empty-archetype.git#v1 /path/to/existing-project
 ```
 
 ## Prompts — the tactical minimum
@@ -71,3 +71,7 @@ and that the image name agrees across the workflow, the manifest and the CD disp
 
 Nothing builds or boots — an overlay generates no project — so no language toolchain is
 needed, only prova. CI runs the identical suite via `prova-rs/run-action@v1`.
+
+What a render guarantees is specified in [docs/design/archetype.md](docs/design/archetype.md),
+one claim per rule, and each proof names the claim it proves. After the suite, CI runs
+`prova attest` (every claim proven) and `prova specs backfill` (every proof backed by a claim).
